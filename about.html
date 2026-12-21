@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f4ef">
+
+<meta name="description" content="О проекте «Путь к себе»: бесплатный онлайн-инструмент самоанализа, принципы работы колеса жизненного баланса и политика конфиденциальности.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="no-referrer">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://myway.guru/about.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Путь к себе">
+<meta property="og:title" content="О проекте «Путь к себе» — колесо жизненного баланса">
+<meta property="og:description" content="О проекте «Путь к себе»: бесплатный онлайн-инструмент самоанализа, принципы работы колеса жизненного баланса и политика конфиденциальности.">
+<meta property="og:url" content="https://myway.guru/about.html">
+<title>О проекте «Путь к себе» — колесо жизненного баланса</title><style>
+:root{--bg:#f6f4ef;--paper:#fffefa;--ink:#29352f;--muted:#788078;--line:#dce1d8;--accent:#668b75;--accent2:#e8eee8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7}
+.wrap{width:min(100% - 32px,900px);margin:auto;padding:28px 0 56px}
+header{text-align:center;margin-bottom:24px}.brand{font:500 clamp(2rem,7vw,3rem)/1.15 Georgia,serif;margin:0 0 8px}
+.tagline{color:var(--muted);margin:0}nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:22px 0 30px}
+nav a,.back-link{display:inline-block;padding:8px 15px;border-radius:999px;background:var(--accent2);color:var(--ink);text-decoration:none;font-size:14px}
+main{background:var(--paper);border:1px solid #e8e8df;border-radius:22px;padding:clamp(20px,4vw,38px);box-shadow:0 10px 35px #26352b0a}
+h1,h2,h3{font-family:Georgia,serif;font-weight:500;line-height:1.25}h1{font-size:clamp(1.8rem,5vw,2.5rem);margin:0 0 14px}
+h2{font-size:1.65rem;margin:38px 0 12px}h3{font-size:1.2rem;margin:24px 0 8px}
+p{margin:0 0 14px}.lead{font-size:1.08rem;color:#526056}.muted,.small{color:var(--muted)}.small{font-size:.9rem}
+ul,ol{padding-left:1.35rem}li{margin:7px 0}.callout{background:#f3f6f0;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:15px 18px;margin:20px 0}
+.sphere-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.sphere{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:#fff}
+.sphere strong{display:block;margin-bottom:3px}a{color:#52765f}footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+@media(max-width:620px){.wrap{width:min(100% - 22px,540px);padding-top:20px}.sphere-list{grid-template-columns:1fr}main{border-radius:17px;padding:19px}}
+
+/* ЕДИНОЕ МЕНЮ САЙТА */
+header {
+  position: relative;
+}
+
+.site-menu-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  text-align: left;
+}
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 3px 12px #26352b0a;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"] {
+  background: var(--accent2);
+}
+
+.menu-icon {
+  display: grid;
+  gap: 4px;
+  width: 18px;
+}
+
+.menu-icon span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.site-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: none;
+  width: min(250px, calc(100vw - 48px));
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+  box-shadow: 0 12px 32px #0002;
+}
+
+.site-menu.is-open {
+  display: block;
+}
+
+.site-menu a {
+  display: block;
+  padding: 11px 12px;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.site-menu a:hover,
+.site-menu a:focus-visible {
+  background: var(--accent2);
+  outline: none;
+}
+
+@media (max-width: 620px) {
+  .site-menu-wrap {
+    position: absolute;
+    top: -5px;
+    left: 10px;
+    z-index: 1000;
+  }
+}
+
+</style>
+<link rel="stylesheet" href="privacy.css">
+<script src="privacy.js" defer></script>
+</head>
+<body><div class="wrap"><header>
+<div class="site-menu-wrap">
+  <button
+    class="menu-toggle"
+    id="menuToggle"
+    type="button"
+    aria-label="Открыть меню"
+    aria-expanded="false"
+    aria-controls="siteMenu">
+    <span class="menu-icon" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+  </button>
+  <nav class="site-menu" id="siteMenu" aria-label="Основная навигация" hidden>
+    <a href="index.html">Главная</a>
+    <a href="constructor.html">Конструктор</a>
+    <a href="guide.html">Как пользоваться</a>
+    <a href="about.html">О нас</a>
+  </nav>
+</div>
+<p class="brand">Путь к себе</p>
+<p class="tagline">Посмотри на свою жизнь. Определи, что важно. Выбери следующий шаг.</p></header>
+<main>
+<h1>О проекте</h1>
+<p class="lead">«Путь к себе» — независимый проект для спокойного и осознанного взгляда на разные сферы собственной жизни.</p>
+<p>Интерактивное колесо жизненного баланса помогает оценить важные направления, увидеть общую картину и записать небольшие шаги, которые хочется предпринять. Это инструмент самоанализа — без соревнования, правильных и неправильных ответов и необходимости соответствовать чужим ожиданиям.</p>
+<p>Проект не является медицинским, диагностическим или психотерапевтическим сервисом. Результаты отражают только личную субъективную оценку пользователя.</p>
+<h2>Как работает инструмент</h2>
+<p>Оценки и текст плана используются непосредственно в браузере для построения колеса и подготовки изображения или версии для печати. В опубликованной версии сайта эти значения не отправляются на сервер и не сохраняются самим сайтом после закрытия или обновления страницы.</p>
+<hr>
+<h2 id="privacy">Политика конфиденциальности</h2>
+<p class="small">Дата последнего обновления: 19 декабря 2026 года.</p>
+<h3>1. Общие сведения</h3>
+<p>MyWay — статический сайт без регистрации, личных кабинетов и пользовательских аккаунтов. На сайте нет контактных форм, комментариев или подписки. Мы не запрашиваем имя, адрес электронной почты или номер телефона для использования инструмента.</p>
+<h3>2. Оценки, цели, планы и заметки</h3>
+<p>Оценки жизненных сфер и текст планов обрабатываются непосредственно в браузере на вашем устройстве. Код MyWay не отправляет эти сведения на сервер сайта или в систему веб-аналитики и не сохраняет их в базе данных. При обновлении или закрытии страницы введённые значения могут быть утрачены. При экспорте PNG или печати файл формируется средствами браузера.</p>
+<h3>3. Технические журналы сервера</h3>
+<p>При загрузке страниц сервер и инфраструктура хостинга могут автоматически обрабатывать технические сведения, необходимые для передачи содержимого и обеспечения безопасности. В зависимости от настроек в журналах могут фиксироваться IP-адрес, дата и время запроса, запрошенный адрес страницы, сведения о браузере и технический статус ответа. Состав и срок хранения таких журналов зависят от конфигурации сервера и условий хостинга.</p>
+<h3>4. Веб-аналитика Umami</h3>
+<p>Для получения общей статистики посещений MyWay использует Umami Cloud — сервис веб-аналитики Umami Software, Inc. Аналитика включается только после вашего предварительного согласия. До согласия скрипт Umami не загружается и аналитические запросы не отправляются.</p>
+<p>После согласия могут фиксироваться просмотры страниц и заранее определённые события использования функций: включение или отключение сфер, завершение изменения оценки, начало взаимодействия с полем плана, запуск экспорта PNG и открытие диалога печати.</p>
+<p>В аналитическую систему не передаются оценки, названия выбранных сфер, тексты целей и планов, заметки, содержимое полей ввода, количество пунктов плана или идентификаторы сфер. Для событий передаётся только заранее заданное имя события. Для просмотров используются только фиксированный адрес страницы и статический заголовок. URL-параметры, фрагменты адреса, referrer, язык браузера и размер экрана не включаются в отправляемые нами данные.</p>
+<p><strong>Технические особенности.</strong> Umami не использует cookies для своей стандартной веб-аналитики и не сохраняет IP-адрес как отдельное поле аналитической записи. Однако IP-адрес и User-Agent браузера обрабатываются при формировании псевдонимного идентификатора сессии; IP-адрес также может использоваться для определения приблизительного местоположения. Технические и защитные журналы Umami и его инфраструктурных поставщиков могут обрабатываться отдельно от аналитических записей. Поэтому мы не называем такую статистику полностью анонимной.</p>
+<p>Мы не используем функции идентификации пользователя (Distinct ID), запись сессий, тепловые карты, автоматический сбор кликов, ошибок или показателей производительности.</p>
+<h3>5. Согласие и управление настройками</h3>
+<p>Вы можете разрешить аналитику или отказаться от неё. Отказ не ограничивает доступ к функциям MyWay. Выбор сохраняется только в локальном хранилище браузера (localStorage) на срок до 6 месяцев и не отправляется в Umami или на сервер MyWay. Это хранилище используется исключительно для запоминания вашего решения.</p>
+<p>Вы можете в любое время изменить решение через ссылку «Настройки конфиденциальности» внизу страницы. При отзыве согласия новые аналитические события перестают отправляться. Запросы, отправленные до отзыва, невозможно отменить задним числом; уже собранные данные не удаляются автоматически в момент отказа. Если браузер не позволяет использовать localStorage, выбор действует только до закрытия страницы и будет запрошен снова при следующем посещении.</p>
+<h3>6. Срок хранения и регион данных</h3>
+<p>Для MyWay выбран тариф Umami Cloud Hobby, предусматривающий хранение аналитических данных в течение 6 месяцев. Остаточные копии могут сохраняться в резервных копиях поставщика в соответствии с его правилами и соглашением об обработке данных.</p>
+<p>Для аналитических данных выбран регион хранения EU. Это относится к хранению аналитики и не означает, что все операции инфраструктуры, маршрутизация, поддержка и техническое журналирование Umami и его поставщиков выполняются исключительно в пределах Европейской экономической зоны.</p>
+<h3>7. Внешние сервисы</h3>
+<p>На сайте размещена ссылка на GitHub. При переходе по ней вы покидаете MyWay; дальнейшая обработка данных регулируется политикой конфиденциальности GitHub. Аналитика Umami регулируется документами поставщика: <a href="https://umami.is/privacy" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a> и <a href="https://umami.is/umami-dpa.pdf" target="_blank" rel="noopener noreferrer">соглашением об обработке данных (DPA)</a>.</p>
+<h3>8. Ваши права</h3>
+<p>Если обработка затрагивает ваши персональные данные, вы можете воспользоваться правами, предусмотренными GDPR, включая право запросить доступ к данным, потребовать их исправления или удаления при наличии законных оснований, ограничить обработку, отозвать согласие и подать жалобу в компетентный надзорный орган. Для связи используйте контакт, указанный ниже.</p>
+<p>В Бельгии вы также можете обратиться в <a href="https://www.dataprotectionauthority.be/" target="_blank" rel="noopener noreferrer">Бельгийский орган по защите данных (APD/GBA)</a>.</p>
+<h3>9. Изменения политики</h3>
+<p>Если способы работы сайта, состав аналитических событий, поставщики или сроки хранения изменятся, эта политика будет обновлена. Актуальная версия публикуется на этой странице.</p>
+<hr>
+<h2 id="contact">Связь с автором</h2>
+<p>По вопросам работы MyWay, конфиденциальности и обработки данных можно связаться через профиль GitHub:</p>
+<p><a class="back-link" href="https://github.com/luhverchikv" target="_blank" rel="noopener noreferrer">GitHub — luhverchikv</a></p>
+<p class="small">Это временный контактный канал проекта. GitHub является внешним сервисом и обрабатывает данные в соответствии со своими правилами.</p>
+</main>
+<footer>© Путь к себе · Инструмент для самоанализа и личного развития<br><a class="privacy-settings-link" href="#privacy" data-open-privacy-settings>Настройки конфиденциальности</a></footer></div>
+<div class="privacy-banner" id="privacy-banner" role="region" aria-labelledby="privacy-banner-title" hidden>
+  <div class="privacy-banner__text">
+    <strong class="privacy-banner__title" id="privacy-banner-title">Конфиденциальность MyWay</strong>
+    <p>Мы хотим понимать, как посетители используют MyWay, чтобы улучшать сайт. Для этого предлагаем включить ограниченную статистику посещений с помощью Umami.</p>
+    <p>Мы не передаём в аналитику ваши оценки, названия сфер, цели, планы и заметки. Аналитика включается только с вашего согласия. При отказе сайт продолжит работать без ограничений.</p>
+    <a href="about.html#privacy">Подробнее — в политике конфиденциальности.</a>
+  </div>
+  <div class="privacy-banner__actions">
+    <button type="button" data-consent="rejected">Отказаться</button>
+    <button type="button" data-consent="accepted">Разрешить аналитику</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const toggle = document.getElementById('menuToggle');
+  const menu = document.getElementById('siteMenu');
+  if (!toggle || !menu) return;
+
+  const closeMenu = () => {
+    menu.classList.remove('is-open');
+    menu.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Открыть меню');
+  };
+
+  const openMenu = () => {
+    menu.hidden = false;
+    menu.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'Закрыть меню');
+  };
+
+  toggle.addEventListener('click', () => {
+    if (toggle.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target) && !toggle.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+
+  menu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+})();
+</script>
+
+</body></html>
