@@ -791,10 +791,10 @@ function renderPlans() {
 
       const start = textarea.selectionStart;
       const beforeCursor = textarea.value.slice(0, start);
-      const currentLine = beforeCursor.split('\\n').pop();
+      const currentLine = beforeCursor.split('\n').pop();
       const match = currentLine.match(/^\\s*(\\d+)\\.\\s*/);
       const nextNumber = match ? Number(match[1]) + 1 : 1;
-      const insertion = `\\n${nextNumber}. `;
+      const insertion = `\n${nextNumber}. `;
 
       event.preventDefault();
       textarea.setRangeText(insertion, start, textarea.selectionEnd, 'end');
