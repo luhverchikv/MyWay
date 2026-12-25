@@ -43,9 +43,13 @@ ul,ol{padding-left:1.35rem}li{margin:7px 0}
 .sphere strong{display:block;margin-bottom:3px}a{color:var(--link-ink)}footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 hr{border:0;border-top:1px solid var(--line);margin:30px 0}
 
-/* РАСКРЫВАЮЩАЯСЯ РАМКА ГАЙДА */
-.guide-disclosure{
+/* ОТДЕЛЬНЫЕ РАСКРЫВАЮЩИЕСЯ РАМКИ ПО ТЕМАМ */
+.guide-topics{
+  display:grid;
+  gap:12px;
   margin-top:22px;
+}
+.guide-disclosure{
   border:1px solid var(--line);
   border-radius:16px;
   background:var(--disclosure-bg);
@@ -58,8 +62,10 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
   justify-content:space-between;
   gap:14px;
   padding:15px 20px;
-  font-weight:600;
-  font-size:15px;
+  font-family:Georgia,serif;
+  font-weight:500;
+  font-size:1.18rem;
+  line-height:1.3;
   color:var(--ink);
   cursor:pointer;
   user-select:none;
@@ -75,6 +81,7 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
   border-radius:999px;
   background:var(--accent2);
   color:var(--ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   font-size:18px;
   font-weight:500;
   line-height:1;
@@ -86,32 +93,19 @@ hr{border:0;border-top:1px solid var(--line);margin:30px 0}
   outline-offset:-2px;
 }
 .guide-disclosure__body{
-  padding:4px 22px 24px;
+  padding:4px 22px 20px;
   border-top:1px solid var(--line);
   background:var(--paper);
 }
-.guide-disclosure__body > :first-child{margin-top:18px}
-.guide-toc{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:14px 0 22px;
-}
-.guide-toc a{
-  font-size:13px;
-  padding:6px 12px;
-  border-radius:999px;
-  background:var(--accent2);
-  color:var(--ink);
-  text-decoration:none;
-}
-.guide-toc a:hover{filter:brightness(.97)}
+.guide-disclosure__body > :first-child{margin-top:16px}
+.guide-disclosure__body > :last-child{margin-bottom:0}
 
 @media(max-width:620px){
   .wrap{width:min(100% - 22px,540px);padding-top:20px}
   .sphere-list{grid-template-columns:1fr}
   main{border-radius:17px;padding:19px}
-  .guide-disclosure__body{padding:4px 15px 18px}
+  .guide-disclosure__summary{padding:14px 16px;font-size:1.06rem}
+  .guide-disclosure__body{padding:4px 15px 16px}
 }
 
 /* ЕДИНОЕ МЕНЮ САЙТА */
@@ -239,94 +233,112 @@ header {
 <h1>Колесо жизненного баланса</h1>
 <p class="lead">Простой инструмент самоанализа, который помогает остановиться, посмотреть на разные стороны своей жизни и понять, чему сейчас хочется уделить внимание.</p>
 
-<details class="guide-disclosure" id="guideDetails">
-  <summary class="guide-disclosure__summary">Читать подробную инструкцию и методику</summary>
-  <div class="guide-disclosure__body">
-    <nav class="guide-toc" aria-label="Содержание инструкции">
-      <a href="#what-is">Суть метода</a>
-      <a href="#count">Сколько сфер выбрать</a>
-      <a href="#spheres">15 сфер</a>
-      <a href="#scoring">Как оценивать</a>
-      <a href="#mistakes">Частые ошибки</a>
-      <a href="#plan">План действий</a>
-      <a href="#review">Повторный замер</a>
-      <a href="#export">Сохранение</a>
-    </nav>
-
-    <h2 id="what-is">Что такое колесо жизненного баланса</h2>
-    <p>Колесо жизненного баланса — наглядная модель для размышления о разных сферах жизни. Каждая сфера получает собственную оценку по шкале от 0 до 10. Из оценок складывается диаграмма — ваше текущее представление об удовлетворённости каждой областью.</p>
-    <p>Колесо не измеряет счастье объективно и не выносит оценку вашей жизни. Оно помогает увидеть собственные ощущения, заметить области, которым хочется уделить внимание, и сформулировать следующие шаги.</p>
-    <div class="callout"><strong>Важно:</strong> ровное колесо не является обязательной целью. В разные периоды жизни приоритеты меняются.</div>
-
-    <h2 id="count">Сколько сфер выбрать: логика лимита от 3 до 8</h2>
-    <p>В <a href="constructor.html">конструкторе</a> можно собрать колесо из <strong>3–8 сфер</strong>. Меньше трёх направлений теряют наглядность — диаграмма перестаёт быть «колесом», а больше восьми усложняют сравнение и утомляют при заполнении.</p>
-    <ul>
-      <li><strong>3–4 сферы</strong> — для фокуса в период перегрузки, смены работы или восстановления.</li>
-      <li><strong>5–6 сфер</strong> — базовый баланс для регулярного самоанализа.</li>
-      <li><strong>7–8 сфер</strong> — детальный срез, если хочется развести финансы, отдых, творчество и окружение.</li>
-    </ul>
-
-    <h2 id="spheres">Какие сферы можно оценить</h2>
-    <p>В методике представлено 15 направлений, из которых удобно собирать собственный набор для колеса или конструктора. Выберите те, что откликаются именно сейчас.</p>
-    <div class="sphere-list">
-      <div class="sphere"><strong>1. Здоровье и физическая форма</strong><span class="small">Самочувствие, энергия, движение, сон и забота о теле.</span></div>
-      <div class="sphere"><strong>2. Душевное равновесие</strong><span class="small">Эмоциональное состояние, внутреннее спокойствие и восстановление.</span></div>
-      <div class="sphere"><strong>3. Уверенность в себе</strong><span class="small">Доверие к себе, своим решениям и способностям.</span></div>
-      <div class="sphere"><strong>4. Саморазвитие и обучение</strong><span class="small">Новые знания, навыки, любознательность и личный рост.</span></div>
-      <div class="sphere"><strong>5. Семья</strong><span class="small">Близость, поддержка и качество отношений с родными.</span></div>
-      <div class="sphere"><strong>6. Любовь и отношения</strong><span class="small">Близость, доверие и взаимность в романтических отношениях.</span></div>
-      <div class="sphere"><strong>7. Друзья и окружение</strong><span class="small">Дружба, общение и поддерживающее окружение.</span></div>
-      <div class="sphere"><strong>8. Карьера и призвание</strong><span class="small">Работа, профессиональная реализация и удовлетворённость занятием.</span></div>
-      <div class="sphere"><strong>9. Финансы</strong><span class="small">Финансовая устойчивость, доходы и управление деньгами.</span></div>
-      <div class="sphere"><strong>10. Отдых и развлечения</strong><span class="small">Перезагрузка, впечатления и время без обязательств.</span></div>
-      <div class="sphere"><strong>11. Хобби и творчество</strong><span class="small">Занятия для удовольствия, интереса и самовыражения.</span></div>
-      <div class="sphere"><strong>12. Дом и бытовой комфорт</strong><span class="small">Уют, безопасность и удобство повседневной среды.</span></div>
-      <div class="sphere"><strong>13. Личная свобода и образ жизни</strong><span class="small">Самостоятельность, личное пространство и возможность выбирать.</span></div>
-      <div class="sphere"><strong>14. Ценности и духовное развитие</strong><span class="small">Смысл, внутренние ориентиры, убеждения и связь с важным.</span></div>
-      <div class="sphere"><strong>15. Вклад в общество и помощь другим</strong><span class="small">Участие в жизни сообщества, поддержка людей и полезные дела.</span></div>
+<div class="guide-topics">
+  <details class="guide-disclosure" id="what-is">
+    <summary class="guide-disclosure__summary">Что такое колесо жизненного баланса</summary>
+    <div class="guide-disclosure__body">
+      <p>Колесо жизненного баланса — наглядная модель для размышления о разных сферах жизни. Каждая сфера получает собственную оценку по шкале от 0 до 10. Из оценок складывается диаграмма — ваше текущее представление об удовлетворённости каждой областью.</p>
+      <p>Колесо не измеряет счастье объективно и не выносит оценку вашей жизни. Оно помогает увидеть собственные ощущения, заметить области, которым хочется уделить внимание, и сформулировать следующие шаги.</p>
+      <div class="callout"><strong>Важно:</strong> ровное колесо не является обязательной целью. В разные периоды жизни приоритеты меняются.</div>
     </div>
+  </details>
 
-    <h2 id="scoring">Как правильно оценивать сферы жизни</h2>
-    <ol>
-      <li><strong>Оценивайте настоящее, а не идеал.</strong> Отвечайте исходя из того, как воспринимаете эту сферу сейчас.</li>
-      <li><strong>Опирайтесь на собственные критерии.</strong> Не сравнивайте свою оценку с чужой жизнью или ожиданиями окружающих.</li>
-      <li><strong>Используйте всю шкалу.</strong> 0 означает, что сейчас вы совсем не удовлетворены областью; 10 — что она вас полностью устраивает. Промежуточные значения отражают степень удовлетворённости.</li>
-      <li><strong>Не стремитесь поставить всем сферам высокие баллы.</strong> Честная оценка полезнее красивой диаграммы.</li>
-      <li><strong>Учитывайте контекст.</strong> Подумайте о последних нескольких неделях или месяцах, а не только об одном дне.</li>
-      <li><strong>Не воспринимайте баллы как диагноз.</strong> Это субъективная точка отсчёта, а не психологический тест или медицинская оценка.</li>
-    </ol>
-    <div class="callout">Полезный вопрос: «Что именно заставило меня поставить такую оценку? Что уже получается хорошо, а чего мне сейчас не хватает?»</div>
+  <details class="guide-disclosure" id="count">
+    <summary class="guide-disclosure__summary">Сколько сфер выбрать (от 3 до 8)</summary>
+    <div class="guide-disclosure__body">
+      <p>В <a href="constructor.html">конструкторе</a> можно собрать колесо из <strong>3–8 сфер</strong>. Меньше трёх направлений теряют наглядность — диаграмма перестаёт быть «колесом», а больше восьми усложняют сравнение и утомляют при заполнении.</p>
+      <ul>
+        <li><strong>3–4 сферы</strong> — для фокуса в период перегрузки, смены работы или восстановления.</li>
+        <li><strong>5–6 сфер</strong> — базовый баланс для регулярного самоанализа.</li>
+        <li><strong>7–8 сфер</strong> — детальный срез, если хочется развести финансы, отдых, творчество и окружение.</li>
+      </ul>
+    </div>
+  </details>
 
-    <h2 id="mistakes">Частые ошибки при заполнении</h2>
-    <ul>
-      <li><strong>Оценка «по соцсетям и чужим ожиданиям»</strong> — балл отражает чужой сценарий, а не ваш комфорт.</li>
-      <li><strong>Смешение факта и настроения</strong> — одна ссора не обнуляет отношения за полгода, но может подсказать, что пора поговорить.</li>
-      <li><strong>Попытка исправить 6 сфер за неделю</strong> — приводит к откату и разочарованию.</li>
-    </ul>
+  <details class="guide-disclosure" id="spheres">
+    <summary class="guide-disclosure__summary">Какие сферы можно оценить</summary>
+    <div class="guide-disclosure__body">
+      <p>В методике представлено 15 направлений, из которых удобно собирать собственный набор для колеса или конструктора. Выберите те, что откликаются именно сейчас.</p>
+      <div class="sphere-list">
+        <div class="sphere"><strong>1. Здоровье и физическая форма</strong><span class="small">Самочувствие, энергия, движение, сон и забота о теле.</span></div>
+        <div class="sphere"><strong>2. Душевное равновесие</strong><span class="small">Эмоциональное состояние, внутреннее спокойствие и восстановление.</span></div>
+        <div class="sphere"><strong>3. Уверенность в себе</strong><span class="small">Доверие к себе, своим решениям и способностям.</span></div>
+        <div class="sphere"><strong>4. Саморазвитие и обучение</strong><span class="small">Новые знания, навыки, любознательность и личный рост.</span></div>
+        <div class="sphere"><strong>5. Семья</strong><span class="small">Близость, поддержка и качество отношений с родными.</span></div>
+        <div class="sphere"><strong>6. Любовь и отношения</strong><span class="small">Близость, доверие и взаимность в романтических отношениях.</span></div>
+        <div class="sphere"><strong>7. Друзья и окружение</strong><span class="small">Дружба, общение и поддерживающее окружение.</span></div>
+        <div class="sphere"><strong>8. Карьера и призвание</strong><span class="small">Работа, профессиональная реализация и удовлетворённость занятием.</span></div>
+        <div class="sphere"><strong>9. Финансы</strong><span class="small">Финансовая устойчивость, доходы и управление деньгами.</span></div>
+        <div class="sphere"><strong>10. Отдых и развлечения</strong><span class="small">Перезагрузка, впечатления и время без обязательств.</span></div>
+        <div class="sphere"><strong>11. Хобби и творчество</strong><span class="small">Занятия для удовольствия, интереса и самовыражения.</span></div>
+        <div class="sphere"><strong>12. Дом и бытовой комфорт</strong><span class="small">Уют, безопасность и удобство повседневной среды.</span></div>
+        <div class="sphere"><strong>13. Личная свобода и образ жизни</strong><span class="small">Самостоятельность, личное пространство и возможность выбирать.</span></div>
+        <div class="sphere"><strong>14. Ценности и духовное развитие</strong><span class="small">Смысл, внутренние ориентиры, убеждения и связь с важным.</span></div>
+        <div class="sphere"><strong>15. Вклад в общество и помощь другим</strong><span class="small">Участие в жизни сообщества, поддержка людей и полезные дела.</span></div>
+      </div>
+    </div>
+  </details>
 
-    <h2 id="plan">Как составить план личного развития</h2>
-    <p>Посмотрите на колесо и выберите одну или две сферы, которым действительно хочется уделить внимание. Необязательно менять всё одновременно.</p>
-    <ol>
-      <li><strong>Выберите направление.</strong> Это может быть сфера с самой низкой оценкой или та, изменения в которой положительно повлияют на другие области.</li>
-      <li><strong>Опишите желаемое изменение.</strong> Вместо «хочу улучшить здоровье» сформулируйте конкретный результат.</li>
-      <li><strong>Разбейте цель на небольшие действия.</strong> Запишите шаги, которые можно выполнить в ближайшие дни.</li>
-      <li><strong>Сделайте план реалистичным.</strong> Учитывайте время, ресурсы и обстоятельства.</li>
-      <li><strong>Определите, когда вернётесь к оценке.</strong> Например, через месяц, чтобы заметить изменения и скорректировать план.</li>
-    </ol>
-    <h3>Пример</h3>
-    <p><strong>Общее желание:</strong> больше времени уделять близким.</p>
-    <p><strong>Конкретный шаг:</strong> договориться о совместном ужине или прогулке один раз на этой неделе.</p>
+  <details class="guide-disclosure" id="scoring">
+    <summary class="guide-disclosure__summary">Как правильно оценивать сферы жизни</summary>
+    <div class="guide-disclosure__body">
+      <ol>
+        <li><strong>Оценивайте настоящее, а не идеал.</strong> Отвечайте исходя из того, как воспринимаете эту сферу сейчас.</li>
+        <li><strong>Опирайтесь на собственные критерии.</strong> Не сравнивайте свою оценку с чужой жизнью или ожиданиями окружающих.</li>
+        <li><strong>Используйте всю шкалу.</strong> 0 означает, что сейчас вы совсем не удовлетворены областью; 10 — что она вас полностью устраивает. Промежуточные значения отражают степень удовлетворённости.</li>
+        <li><strong>Не стремитесь поставить всем сферам высокие баллы.</strong> Честная оценка полезнее красивой диаграммы.</li>
+        <li><strong>Учитывайте контекст.</strong> Подумайте о последних нескольких неделях или месяцах, а не только об одном дне.</li>
+        <li><strong>Не воспринимайте баллы как диагноз.</strong> Это субъективная точка отсчёта, а не психологический тест или медицинская оценка.</li>
+      </ol>
+      <div class="callout">Полезный вопрос: «Что именно заставило меня поставить такую оценку? Что уже получается хорошо, а чего мне сейчас не хватает?»</div>
+    </div>
+  </details>
 
-    <h2 id="review">Повторный замер и сравнение динамики</h2>
-    <p>Смысл колеса раскрывается в серии замеров. Раз в 3–4 недели полезно вернуться к тем же сферам и задать себе три вопроса: что выросло, что просело и какой один шаг сработал лучше всего.</p>
+  <details class="guide-disclosure" id="mistakes">
+    <summary class="guide-disclosure__summary">Частые ошибки при заполнении</summary>
+    <div class="guide-disclosure__body">
+      <ul>
+        <li><strong>Оценка «по соцсетям и чужим ожиданиям»</strong> — балл отражает чужой сценарий, а не ваш комфорт.</li>
+        <li><strong>Смешение факта и настроения</strong> — одна ссора не обнуляет отношения за полгода, но может подсказать, что пора поговорить.</li>
+        <li><strong>Попытка исправить 6 сфер за неделю</strong> — приводит к откату и разочарованию.</li>
+      </ul>
+    </div>
+  </details>
 
-    <h2 id="export">Сохранение и работа без регистрации</h2>
-    <p>MyWay работает в браузере без аккаунтов и серверной базы данных: вы можете сохранить колесо и шаги в PNG или распечатать страницу. При необходимости сохраняйте копии файлов по датам, чтобы сравнивать периоды вручную.</p>
+  <details class="guide-disclosure" id="plan">
+    <summary class="guide-disclosure__summary">Как составить план личного развития</summary>
+    <div class="guide-disclosure__body">
+      <p>Посмотрите на колесо и выберите одну или две сферы, которым действительно хочется уделить внимание. Необязательно менять всё одновременно.</p>
+      <ol>
+        <li><strong>Выберите направление.</strong> Это может быть сфера с самой низкой оценкой или та, изменения в которой положительно повлияют на другие области.</li>
+        <li><strong>Опишите желаемое изменение.</strong> Вместо «хочу улучшить здоровье» сформулируйте конкретный результат.</li>
+        <li><strong>Разбейте цель на небольшие действия.</strong> Запишите шаги, которые можно выполнить в ближайшие дни.</li>
+        <li><strong>Сделайте план реалистичным.</strong> Учитывайте время, ресурсы и обстоятельства.</li>
+        <li><strong>Определите, когда вернётесь к оценке.</strong> Например, через месяц, чтобы заметить изменения и скорректировать план.</li>
+      </ol>
+      <h3>Пример</h3>
+      <p><strong>Общее желание:</strong> больше времени уделять близким.</p>
+      <p><strong>Конкретный шаг:</strong> договориться о совместном ужине или прогулке один раз на этой неделе.</p>
+      <div class="callout"><strong>Помните:</strong> цель колеса — не добиться десяти баллов во всём, а лучше понять себя и выбрать осмысленное направление движения.</div>
+    </div>
+  </details>
 
-    <div class="callout"><strong>Помните:</strong> цель колеса — не добиться десяти баллов во всём, а лучше понять себя и выбрать осмысленное направление движения.</div>
-    <p><a class="back-link" href="index.html">Вернуться к колесу жизненного баланса</a></p>
-  </div>
-</details>
+  <details class="guide-disclosure" id="review">
+    <summary class="guide-disclosure__summary">Повторный замер и сравнение динамики</summary>
+    <div class="guide-disclosure__body">
+      <p>Смысл колеса раскрывается в серии замеров. Раз в 3–4 недели полезно вернуться к тем же сферам и задать себе три вопроса: что выросло, что просело и какой один шаг сработал лучше всего.</p>
+    </div>
+  </details>
+
+  <details class="guide-disclosure" id="export">
+    <summary class="guide-disclosure__summary">Сохранение и работа без регистрации</summary>
+    <div class="guide-disclosure__body">
+      <p>MyWay работает в браузере без аккаунтов и серверной базы данных: вы можете сохранить колесо и шаги в PNG или распечатать страницу. При необходимости сохраняйте копии файлов по датам, чтобы сравнивать периоды вручную.</p>
+    </div>
+  </details>
+</div>
+
+<p style="margin-top:24px"><a class="back-link" href="index.html">Вернуться к колесу жизненного баланса</a></p>
 </main>
 <footer>© Путь к себе · Инструмент для самоанализа и личного развития<br><a class="privacy-settings-link" href="about.html#privacy" data-open-privacy-settings>Настройки конфиденциальности</a></footer></div>
 <div class="privacy-banner" id="privacy-banner" role="region" aria-labelledby="privacy-banner-title" hidden>
@@ -387,12 +399,11 @@ header {
     link.addEventListener('click', closeMenu);
   });
 
-  // Если пользователь пришёл по якорной ссылке внутри гайда, раскрываем рамку автоматически.
-  const details = document.getElementById('guideDetails');
-  if (details && window.location.hash) {
+  // Если пользователь перешёл по якорю (например, guide.html#spheres), раскрываем нужную рамку.
+  if (window.location.hash) {
     const target = document.querySelector(window.location.hash);
-    if (target && details.contains(target)) {
-      details.open = true;
+    if (target && target.matches('details.guide-disclosure')) {
+      target.open = true;
     }
   }
 })();
